@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>San Valentín</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+  font-family:Arial, sans-serif;
+  overflow:hidden;
+}
+
+.card{
+  background:#fff;
+  width:90%;
+  max-width:360px;
+  padding:24px;
+  border-radius:22px;
+  text-align:center;
+  box-shadow:0 15px 40px rgba(0,0,0,.2);
+  position:relative;
+  z-index:2;
+}
+
+.photo-frame{
+  padding:10px;
+  border-radius:18px;
+  background:repeating-linear-gradient(
+    45deg,#ff6b81,#ff6b81 10px,#ffb6c1 10px,#ffb6c1 20px
+  );
+  margin-bottom:18px;
+}
+
+.photo-frame img{
+  width:100%;
+  border-radius:14px;
+}
+
+h1{
+  font-size:20px;
+  margin-bottom:20px;
+  color:#333;
+}
+
+.buttons{
+  display:flex;
+  gap:10px;
+  justify-content:space-between;
+}
+
+button{
+  width:48%;
+  padding:14px;
+  font-size:16px;
+  border:none;
+  border-radius:14px;
+  cursor:pointer;
+}
+
+.yes{
+  background:#e63946;
+  color:#fff;
+}
+
+.no{
+  background:#f1f1f1;
+  color:#555;
+}
+
+.emoji{
+  font-size:60px;
+  margin:20px 0;
+}
+
+/* 💖 CORAZONES */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:24px;
+  animation:floatUp 4s linear forwards;
+  pointer-events:none;
+}
+
+@keyframes floatUp{
+  0%{
+    transform:translateY(0) scale(1);
+    opacity:1;
+  }
+  100%{
+    transform:translateY(-110vh) scale(1.5);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+
+  <div class="photo-frame">
+    <img src="foto.jpg" alt="Foto">
+  </div>
+
+  <h1>
+    👑 Mi princesa,<br>
+    ¿le gustaría ser mi<br>
+    <strong>SAN VALENTÍN</strong>? 💖
+  </h1>
+
+  <div class="buttons">
+    <button class="yes" onclick="respuestaSi()">Sí 💘</button>
+    <button class="no" id="noBtn"
+      onmouseover="moverNo()"
+      ontouchstart="moverNo()"
+    >
+      No 🤍
+    </button>
+  </div>
+
+</div>
+
+<script>
+function moverNo(){
+  const btn = document.getElementById("noBtn");
+  btn.style.position = "fixed";
+
+  const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+  const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+
+  btn.style.left = x + "px";
+  btn.style.top = y + "px";
+}
+
+function respuestaSi(){
+  const noBtn = document.getElementById("noBtn");
+  if(noBtn) noBtn.style.display = "none";
+
+  document.getElementById("card").innerHTML = `
+    <div class="emoji">😊💖</div>
+    <h1>Me hizo muy feliz</h1>
+    <p>
+      Gracias por decir que sí 🥰<br><br>
+      <strong>Haga una captura</strong><br>
+      y envíemela por WhatsApp.
+    </p>
+  `;
+
+  lanzarCorazones();
+}
+
+function lanzarCorazones(){
+  const emojis = ["💖","💕","❤️","💘"];
+
+  for(let i=0;i<30;i++){
+    setTimeout(()=>{
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerText = emojis[Math.floor(Math.random()*emojis.length)];
+      heart.style.left = Math.random()*100 + "vw";
+      heart.style.fontSize = (20 + Math.random()*20) + "px";
+      document.body.appendChild(heart);
+
+      setTimeout(()=>heart.remove(),4000);
+    }, i*150);
+  }
+}
+</script>
+
+</body>
+</html>
